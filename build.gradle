@@ -94,7 +94,11 @@ dependencies {
 
     compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
 
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    if (!providers.gradleProperty("no_jei").isPresent()) {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
 
     compileOnly("curse.maven:advancedae-1084104:${advanced_ae_file}") { transitive = false }
     compileOnly("curse.maven:apotheosis-313970:${apotheosis_file}") { transitive = false }
@@ -125,6 +129,16 @@ dependencies {
     compileOnly("curse.maven:context-matters-1265417:${context_matters_file}") { transitive = false }
     compileOnly("curse.maven:placebo-283644:${placebo_file}") { transitive = false }
     compileOnly("curse.maven:apothic-attributes-898963:${apothic_attributes_file}") { transitive = false }
+    compileOnly("curse.maven:cooking-for-blockheads-231484:${cookingforblockheads_file}") { transitive = false }
+    compileOnly("curse.maven:framedblocks-441647:${framedblocks_file}") { transitive = false }
+    compileOnly("curse.maven:horse-powered-1408330:${horsepowered_file}") { transitive = false }
+    compileOnly("curse.maven:replication-638351:${replication_file}") { transitive = false }
+    compileOnly("curse.maven:titanium-287342:${titanium_file}") { transitive = false }
+    compileOnly("curse.maven:hephaestus-forge-1542467:${hephaestus_file}") { transitive = false }
+    compileOnly("curse.maven:opolis-strainers-882351:${strainers_file}") { transitive = false }
+    compileOnly("curse.maven:bbl-core-1135181:${bblcore_file}") { transitive = false }
+    compileOnly("curse.maven:nuclear-radiation-1148833:${nuclear_radiation_file}") { transitive = false }
+    compileOnly("curse.maven:nuclearcraft-neoteric-840010:${nuclearcraft_file}") { transitive = false }
     productiveBeesJar("curse.maven:productivebees-377897:${productivebees_file}") { transitive = false }
     compileOnly files(layout.buildDirectory.file('jarjar/META-INF/jarjar/productivelib.jar')).builtBy(extractProductiveLib)
 
@@ -161,7 +175,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
-            mod_description        : mod_description
+            mod_description        : mod_description,
+            jei_version_range      : jei_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

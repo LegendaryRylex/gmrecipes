@@ -19,25 +19,36 @@ class CompatIsolationTest {
             Map.entry("advanced_ae", List.of("net.pedroksl.advanced_ae")),
             Map.entry("apotheosis", List.of("dev.shadowsoffire.apotheosis")),
             Map.entry("apothic_enchanting", List.of("dev.shadowsoffire.apothic_enchanting")),
+            Map.entry("cookingforblockheads", List.of("net.blay09.mods.cookingforblockheads")),
             Map.entry("enderio", List.of("com.enderio")),
             Map.entry("extendedae", List.of("com.glodblock.github")),
+            Map.entry("framedblocks", List.of("io.github.xfacthd.framedblocks")),
+            Map.entry("hephaestus", List.of("com.titammods")),
+            Map.entry("horsepowered", List.of("com.breakinblocks.horsepowered")),
             Map.entry("integrateddynamics", List.of("org.cyclops")),
+            Map.entry("jei", List.of("mezz.jei")),
             Map.entry("justdirethings", List.of("com.direwolf20.justdirethings")),
             Map.entry("morered", List.of("commoble.morered")),
             Map.entry("mysticalagriculture", List.of("com.blakebr0.mysticalagriculture", "com.blakebr0.cucumber")),
             Map.entry("mysticalautomation", List.of("com.blakebr0.mysticalautomation")),
             Map.entry("neovitae", List.of("com.breakinblocks.neovitae")),
+            Map.entry("nuclear_radiation", List.of("igentuman.nr")),
+            Map.entry("nuclearcraft", List.of("igentuman.nc")),
             Map.entry("occultism", List.of("com.klikli_dev.occultism")),
             Map.entry("oritech", List.of("rearth.oritech")),
             Map.entry("powah", List.of("owmii.powah")),
             Map.entry("productivebees", List.of("cy.jdkdigital.productivebees")),
             Map.entry("pylons", List.of("net.permutated.pylons")),
             Map.entry("reliquary", List.of("import reliquary.")),
+            Map.entry("replication", List.of("com.buuz135.replication")),
             Map.entry("rootsclassic", List.of("elucent.rootsclassic")),
             Map.entry("sfm", List.of("ca.teamdman.sfm")),
+            Map.entry("strainers", List.of("com.benbenlaw.strainers")),
             Map.entry("xycraft_machines", List.of("tv.soaryn")));
 
-    private static final List<String> EXTRA_ENTRY_POINTS = List.of();
+    private static final List<String> EXTRA_ENTRY_POINTS = List.of(
+            "dev.rylex.gmrecipes.compat.jei.JeiRecipeView",
+            "dev.rylex.gmrecipes.compat.cookingforblockheads.CookingForBlockheadsPlaceholderRecipes");
 
     @Test
     void everyCompatPackageDeclaresItsForeignPackages() {

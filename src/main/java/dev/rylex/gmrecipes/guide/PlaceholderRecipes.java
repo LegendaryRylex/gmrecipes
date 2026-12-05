@@ -1,7 +1,10 @@
 package dev.rylex.gmrecipes.guide;
 
 import dev.rylex.gmrecipes.GmRecipes;
+import dev.rylex.gmrecipes.client.ClientRecipes;
+import dev.rylex.gmrecipes.compat.cookingforblockheads.CookingForBlockheadsPlaceholderRecipes;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,6 +90,10 @@ public final class PlaceholderRecipes {
                         "ars_nouveau:potion_flask",
                         List.of("ars_nouveau:potion_flask", "minecraft:potion"),
                         "ars_nouveau:potion_flask"));
+        if (ModList.get().isLoaded("cookingforblockheads")) {
+            put(suppliers, "cookingforblockheads:oven", CookingForBlockheadsPlaceholderRecipes::oven);
+            put(suppliers, "cookingforblockheads:toaster", CookingForBlockheadsPlaceholderRecipes::toaster);
+        }
         if (ModList.get().isLoaded("pneumaticcraft")) {
             put(
                     suppliers,
@@ -246,6 +253,18 @@ public final class PlaceholderRecipes {
                     "treetap:tap_extract",
                     () -> simple("treetap:tap_extract", List.of("minecraft:oak_log"), "minecraft:water_bucket"));
         }
+        if (ModList.get().isLoaded("nuclearcraft")) {
+            put(
+                    suppliers,
+                    "nuclearcraft:nuclear_furnace",
+                    () -> simple(
+                            "nuclearcraft:nuclear_furnace", List.of("minecraft:iron_ore"), "minecraft:iron_ingot"));
+            put(suppliers, "nuclearcraft:fission_reactor_controller", () -> firstOf("nuclearcraft:fission_reactor"));
+            put(suppliers, "nuclearcraft:heat_exchanger_controller", () -> firstOf("nuclearcraft:heat_exchanger"));
+            put(suppliers, "nuclearcraft:fusion_reactor_core", () -> firstOf("nuclearcraft:fusion_reactor"));
+            put(suppliers, "nuclearcraft:turbine_controller", () -> firstOf("nuclearcraft:turbine"));
+            put(suppliers, "nuclearcraft:chamber_terminal", () -> firstOf("nuclearcraft:kugelblitz_chamber"));
+        }
         return Map.copyOf(suppliers);
     }
 
@@ -257,6 +276,18 @@ public final class PlaceholderRecipes {
             return;
         }
         suppliers.put(parsed, supplier);
+    }
+
+    @Nullable
+    private static RecipeHolder<?> firstOf(String typeId) {
+        RecipeType<?> type = BuiltInRegistries.RECIPE_TYPE.getValue(Identifier.parse(typeId));
+        if (type == null) {
+            return null;
+        }
+        return ClientRecipes.get().values().stream()
+                .filter(holder -> holder.value().getType() == type)
+                .min(Comparator.comparing(holder -> holder.id().identifier()))
+                .orElse(null);
     }
 
     /** Null when the type or the result item is not registered. */

@@ -16,6 +16,8 @@ import org.junit.jupiter.api.Test;
 
 class SupportedModsTest {
 
+    private static final Set<String> RECIPE_VIEWER_PACKAGES = Set.of("jei");
+
     private static final Path TABLE =
             ProjectFiles.JAVA.resolve(ProjectFiles.PACKAGE).resolve("guide").resolve("SupportedMods.java");
     private static final Path EXAMPLES =
@@ -46,6 +48,7 @@ class SupportedModsTest {
         TreeSet<String> missing = new TreeSet<>(
                 ProjectFiles.childDirectories(ProjectFiles.JAVA.resolve(ProjectFiles.PACKAGE.resolve("compat"))));
         missing.removeAll(tableModIds());
+        missing.removeAll(RECIPE_VIEWER_PACKAGES);
         assertTrue(missing.isEmpty(), "compat packages whose collector never runs: " + missing);
     }
 

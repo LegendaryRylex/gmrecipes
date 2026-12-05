@@ -29,7 +29,10 @@ public final class UnregisteredRecipeTypes {
     }
 
     @Nullable
-    public static Identifier idOf(RecipeType<?> type) {
+    public static Identifier idOf(@Nullable RecipeType<?> type) {
+        if (type == null) {
+            return null;
+        }
         Identifier registered = BuiltInRegistries.RECIPE_TYPE.getKey(type);
         return registered != null ? registered : IDS.get(type);
     }

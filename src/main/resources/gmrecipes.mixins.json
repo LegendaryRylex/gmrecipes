@@ -6,7 +6,9 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
   "client": [
-    "SharedRecipeMappingsMixin"
+    "RecipeTagAttributesMixin",
+    "SharedRecipeMappingsMixin",
+    "SmithingIngredientsMixin"
   ],
   "injectors": {
     "defaultRequire": 0

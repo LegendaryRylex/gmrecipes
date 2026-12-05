@@ -2,73 +2,83 @@
 
 GuideMe Recipes is a library mod that teaches **GuideMe** how to draw recipes that come from other mods.
 
-GuideMe builds wiki-style guide books inside the game, and a guide page can place a recipe directly into the text. On its own it only understands the recipes Minecraft itself ships, so a page that reaches for a modded crusher, infuser or altar gets a "couldn't find a handler" notice where the recipe box should be. This mod supplies the missing handlers, so a guide can document modded crafting without every author writing a renderer of their own.
+GuideMe builds wiki-style guide books inside the game, and a guide page can place a recipe directly into the text. On its own it only understands vanilla Minecraft recipes, so a page that expects a modded recipe gets a "couldn't find a handler" notice where the recipe display should be. This mod supplies those missing recipe handlers without every author writing a renderer of their own.
 
-There is nothing to set up. Install it alongside GuideMe and the recipes start drawing. On 26.1.2 it is needed on the server too, since the server only sends recipes to a client that asks for them.
+Install it alongside GuideMe and the recipes start drawing. On 26.1.2 it is also needed server-side, since the server only sends recipes to a client that asks for them.
 
 ## Supported Mods
 
-| Mod                           | 1.21.1 | 26.1.2 |
-| ----------------------------- | :----: | :----: |
-| Actually Additions            |   ✅   |   ❌   |
-| Advanced AE                   |   ✅   |   ✅   |
-| Apotheosis                    |   ✅   |   ✅   |
-| Apothic Enchanting            |   ✅   |   ✅   |
-| Ars Nouveau                   |   ✅   |   ❌   |
-| Astral Sorcery                |   ✅   |   ❌   |
-| Cognition                     |   ✅   |   ❌   |
-| Create                        |   ✅   |   ❌   |
-| Create Big Cannons            |   ✅   |   ❌   |
-| Create Crafts & Additions     |   ✅   |   ❌   |
-| Draconic Evolution            |   ✅   |   ❌   |
-| Ender IO                      |   ✅   |   ✅   |
-| Eternal Starlight             |   ✅   |   ❌   |
-| Extended Industrialization    |   ✅   |   ❌   |
-| ExtendedAE                    |   ✅   |   ✅   |
-| Farmer's Delight              |   ✅   |   ❌   |
-| Forbidden Arcanus             |   ✅   |   ❌   |
-| Genetics: Resequenced         |   ✅   |   ❌   |
-| Hexerei                       |   ✅   |   ❌   |
-| Immersive Engineering         |   ✅   |   ❌   |
-| Industrial Foregoing          |   ✅   |   ❌   |
-| Integrated Dynamics           |   ✅   |   ✅   |
-| Iron's Spells 'n Spellbooks   |   ✅   |   ❌   |
-| Just Dire Things              |   ✅   |   ✅   |
-| Malum                         |   ✅   |   ❌   |
-| Mekanism                      |   ✅   |   ❌   |
-| Mob Grinding Utils            |   ✅   |   ❌   |
-| Modern Industrialization      |   ✅   |   ❌   |
-| More Red                      |   ✅   |   ✅   |
-| Mystical Agriculture          |   ✅   |   ✅   |
-| Mystical Automation           |   ✅   |   ✅   |
-| NauTec                        |   ✅   |   ❌   |
-| Neo Vitae                     |   ✅   |   ✅   |
-| Occultism                     |   ✅   |   ✅   |
-| Oritech                       |   ✅   |   ✅   |
-| Pagan's Blessing              |   ✅   |   ❌   |
-| PneumaticCraft: Repressurized |   ✅   |   ❌   |
-| Powah                         |   ✅   |   ✅   |
-| Productive Bees               |   ✅   |   ✅   |
-| Productive Trees              |   ✅   |   ❌   |
-| Pylons                        |   ✅   |   ✅   |
-| Reliquary Reincarnations      |   ✅   |   ✅   |
-| RFTools Utility               |   ✅   |   ❌   |
-| Roots Classic                 |   ✅   |   ✅   |
-| Super Factory Manager         |   ✅   |   ✅   |
-| Tree Tap                      |   ✅   |   ❌   |
-| XyCraft Machines              |   ✅   |   ✅   |
+| Mod                            | 1.21.1 | 26.1.2 |
+| ------------------------------ | :----: | :----: |
+| Actually Additions             |   ✅   |   ❌   |
+| Advanced AE                    |   ✅   |   ✅   |
+| Apotheosis                     |   ✅   |   ✅   |
+| Apothic Enchanting             |   ✅   |   ✅   |
+| Ars Nouveau                    |   ✅   |   ❌   |
+| Astral Sorcery                 |   ✅   |   ❌   |
+| Chipped                        |   ✅   |   ❌   |
+| Cognition                      |   ✅   |   ❌   |
+| Cooking for Blockheads         |   ✅   |   ✅   |
+| Create                         |   ✅   |   ❌   |
+| Create Big Cannons             |   ✅   |   ❌   |
+| Create Crafts & Additions      |   ✅   |   ❌   |
+| Create: The Factory Must Grow  |   ✅   |   ❌   |
+| Draconic Evolution             |   ✅   |   ❌   |
+| Ender IO                       |   ✅   |   ✅   |
+| Eternal Starlight              |   ✅   |   ❌   |
+| Excessive Utilities            |   ✅   |   ❌   |
+| Extended Industrialization     |   ✅   |   ❌   |
+| ExtendedAE                     |   ✅   |   ✅   |
+| Farmer's Delight               |   ✅   |   ❌   |
+| Forbidden Arcanus              |   ✅   |   ❌   |
+| Fossils and Archaeology Legacy |   ✅   |   ❌   |
+| FramedBlocks                   |   ✅   |   ✅   |
+| FTB Unearthed                  |   ✅   |   ❌   |
+| Genetics: Resequenced          |   ✅   |   ❌   |
+| Hephaestus Forge               |   ✅   |   ✅   |
+| Hexerei                        |   ✅   |   ❌   |
+| Horse Powered                  |   ✅   |   ✅   |
+| Immersive Engineering          |   ✅   |   ❌   |
+| Industrial Foregoing           |   ✅   |   ❌   |
+| Integrated Dynamics            |   ✅   |   ✅   |
+| Iron's Spells 'n Spellbooks    |   ✅   |   ❌   |
+| Irregular Implements           |   ✅   |   ❌   |
+| Just Dire Things               |   ✅   |   ✅   |
+| Malum                          |   ✅   |   ❌   |
+| Mekanism                       |   ✅   |   ❌   |
+| Mekanism: MoreMachine          |   ✅   |   ❌   |
+| Mob Grinding Utils             |   ✅   |   ❌   |
+| Modern Industrialization       |   ✅   |   ❌   |
+| More Red                       |   ✅   |   ✅   |
+| Mystical Agriculture           |   ✅   |   ✅   |
+| Mystical Automation            |   ✅   |   ✅   |
+| NauTec                         |   ✅   |   ❌   |
+| Neo Vitae                      |   ✅   |   ✅   |
+| Nuclear Radiation              |   ✅   |   ✅   |
+| NuclearCraft: Neoteric         |   ✅   |   ✅   |
+| Occultism                      |   ✅   |   ✅   |
+| Oritech                        |   ✅   |   ✅   |
+| Pagan's Blessing               |   ✅   |   ❌   |
+| PneumaticCraft: Repressurized  |   ✅   |   ❌   |
+| Powah                          |   ✅   |   ✅   |
+| Productive Bees                |   ✅   |   ✅   |
+| Productive Trees               |   ✅   |   ❌   |
+| Pylons                         |   ✅   |   ✅   |
+| Reliquary Reincarnations       |   ✅   |   ✅   |
+| Replication                    |   ✅   |   ✅   |
+| RFTools Utility                |   ✅   |   ❌   |
+| Roots Classic                  |   ✅   |   ✅   |
+| Strainers                      |   ✅   |   ✅   |
+| Super Factory Manager          |   ✅   |   ✅   |
+| Tree Tap                       |   ✅   |   ❌   |
+| XyCraft Machines               |   ✅   |   ✅   |
 
 Recipe types are looked up by name while the game loads, so a mod that is not installed is simply skipped. This mod never requires any of the mods it supports.
-
-## What It Covers
-
-*   **By hand** — the mods above get purpose-built renderers that lay each recipe out the way its machine works, with the numbers that matter: chances, energy, time, heat, and the pedestals or rituals around it.
-*   **Fluids and chemicals** — fluid slots draw the fluid itself rather than a bucket, and Mekanism's gases, slurries, infusions and pigments draw as themselves.
-*   **Vanilla gaps** — campfire cooking, smoking and stonecutting, which GuideMe leaves uncovered.
-*   **Everything else** — an optional generic renderer, behind the client config option `generic_fallback_for_unknown_types` (off by default), draws any remaining recipe type from the vanilla recipe interface.
 
 ## For Guide Authors
 
 Recipes are placed the same way GuideMe already does it, with no extra tags to learn. `<Recipe id="..." />` draws one named recipe, and `<RecipeFor id="..." />` finds a recipe that makes a given item. Any recipe type this mod handles becomes available to both.
+
+When JEI is installed, a recipe JEI shows is drawn with JEI's own layout, at three quarters of JEI's size by default. Both tags take two extra attributes: `scale="0.5"` sets the size of that one drawing, and `viewer="gmrecipes"` draws it with this mod's compact box instead. Players who prefer the compact boxes everywhere can turn off `jei_drawings` in the client config.
 
 To see what a mod's recipes actually look like before writing a page against them, run `/guideme open @p gmrecipes:examples gmrecipes:<mod_id>.md` in game: it opens a hidden book that draws one loaded example of every recipe type that mod registers, so an uncovered type shows up as a handler error with its name on it.
