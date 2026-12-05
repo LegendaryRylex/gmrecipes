@@ -13,6 +13,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import org.jetbrains.annotations.Nullable;
 
 public final class MappingRegistrar {
 
@@ -23,8 +24,15 @@ public final class MappingRegistrar {
     private int registered;
     private int skipped;
 
+    @Nullable
+    private Function<RecipeHolder<?>, LytBlock> preferred;
+
     public MappingRegistrar(RecipeTypeMappings mappings) {
         this.mappings = mappings;
+    }
+
+    public void preferFirst(Function<RecipeHolder<?>, LytBlock> renderer) {
+        preferred = renderer;
     }
 
     public <T extends Recipe<C>, C extends RecipeInput> boolean add(
@@ -80,6 +88,10 @@ public final class MappingRegistrar {
             GmRecipes.LOGGER.warn("leaving out unregistered recipe type {}, this GuideMe cannot take it", id);
             skipped++;
             return;
+        }
+        Function<RecipeHolder<?>, LytBlock> first = preferred;
+        if (first != null) {
+            mappings.add(type, holder -> first.apply(holder));
         }
         mappings.add(type, skippingPlaceholders(renderer));
         covered.add(id);

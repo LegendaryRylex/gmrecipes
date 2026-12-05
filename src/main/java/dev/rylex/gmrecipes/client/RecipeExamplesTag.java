@@ -1,6 +1,7 @@
 package dev.rylex.gmrecipes.client;
 
 import dev.rylex.gmrecipes.GmRecipes;
+import dev.rylex.gmrecipes.guide.GmRecipeMappings;
 import dev.rylex.gmrecipes.guide.PlaceholderRecipes;
 import dev.rylex.gmrecipes.guide.RecipeRenderers;
 import dev.rylex.gmrecipes.guide.UnregisteredRecipeTypes;
@@ -15,9 +16,11 @@ import guideme.libs.mdast.mdx.model.MdxJsxFlowElement;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,6 +34,11 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
     public static final String TAG = "gmrecipes:RecipeExamples";
 
     private static final String RECIPE_TAG = "Recipe";
+
+    private static final String NOT_LOADED = "No recipes of this type are loaded, so this is a placeholder.";
+
+    private static final String MISSING_RESULT =
+            "The loaded recipes of this type make items from mods that are not installed, so this is a placeholder.";
 
     private static final Comparator<RecipeHolder<?>> ORDER = Comparator.comparing(
                     (RecipeHolder<?> holder) -> holder.value().isSpecial())
@@ -55,9 +63,12 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
             return;
         }
 
+        GmRecipeMappings.ensureCollected();
+        Set<ResourceLocation> listed = listedTypes(el.getAttributeString("types", ""));
+        Predicate<ResourceLocation> ownType =
+                listed.isEmpty() ? id -> id.getNamespace().equals(modId) : listed::contains;
         List<ResourceLocation> typeIds = Stream.concat(
-                        BuiltInRegistries.RECIPE_TYPE.keySet().stream()
-                                .filter(id -> id.getNamespace().equals(modId)),
+                        BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(ownType),
                         UnregisteredRecipeTypes.idsIn(modId).stream())
                 .distinct()
                 .sorted()
@@ -69,50 +80,84 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
         }
 
         RecipeManager recipeManager = minecraft.level.getRecipeManager();
-        Map<RecipeType<?>, RecipeHolder<?>> examples = representatives(recipeManager, modId);
-        Map<ResourceLocation, RecipeHolder<?>> borrowed = borrowedBySerializer(recipeManager, modId);
+        Map<RecipeType<?>, RecipeHolder<?>> examples = representatives(recipeManager, modId, ownType);
+        Map<ResourceLocation, RecipeHolder<?>> borrowed =
+                listed.isEmpty() ? borrowedBySerializer(recipeManager, modId) : Map.of();
         for (ResourceLocation typeId : typeIds) {
             heading(parent, typeId);
             RecipeType<?> type = UnregisteredRecipeTypes.typeOf(typeId);
             RecipeHolder<?> example = type == null ? null : examples.get(type);
             if (example == null) {
                 example = borrowedFor(borrowed, typeId);
-            } else if (!drawable(example) && PlaceholderRecipes.forType(typeId) != null) {
-                example = null;
+            } else if (PlaceholderRecipes.forType(typeId) != null) {
+                if (!drawable(example)) {
+                    example = null;
+                } else if (!hasResult(example) && appendPlaceholder(parent, typeId, MISSING_RESULT)) {
+                    continue;
+                }
             }
             if (example == null) {
-                appendPlaceholder(parent, typeId);
+                appendPlaceholder(parent, typeId, NOT_LOADED);
                 continue;
             }
             GmRecipes.LOGGER.debug("examples {}: {} drawn {}", modId, typeId, example.id());
             note(parent, example.id().toString());
-            compiler.compileBlockContext(List.of(recipeElement(example.id())), parent);
+            compiler.compileBlockContext(List.of(recipeElement(example.id(), el)), parent);
         }
     }
 
-    private static void appendPlaceholder(LytBlockContainer parent, ResourceLocation typeId) {
+    private static boolean appendPlaceholder(LytBlockContainer parent, ResourceLocation typeId, String reason) {
         RecipeHolder<?> placeholder = PlaceholderRecipes.forType(typeId);
         LytBlock block = placeholder == null ? null : RecipeRenderers.render(placeholder);
         GmRecipes.LOGGER.debug(
                 "examples {}: {} {}", typeId.getNamespace(), typeId, block == null ? "empty" : "placeholder");
         if (block == null) {
-            note(parent, "No recipes of this type are loaded.");
-            return;
+            if (reason.equals(NOT_LOADED)) {
+                note(parent, "No recipes of this type are loaded.");
+            }
+            return false;
         }
-        note(parent, "No recipes of this type are loaded, so this is a placeholder.");
+        note(parent, reason);
         parent.append(block);
+        return true;
+    }
+
+    private static boolean hasResult(RecipeHolder<?> holder) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null) {
+            return true;
+        }
+        try {
+            return !holder.value()
+                    .getResultItem(minecraft.level.registryAccess())
+                    .isEmpty();
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    private static Set<ResourceLocation> listedTypes(String attribute) {
+        Set<ResourceLocation> types = new LinkedHashSet<>();
+        for (String part : attribute.trim().split("[\\s,]+")) {
+            ResourceLocation id = part.isEmpty() ? null : ResourceLocation.tryParse(part);
+            if (id != null) {
+                types.add(id);
+            }
+        }
+        return types;
     }
 
     /**
      * One pass over every loaded recipe, since {@code RecipeManager.byType} is private without the
      * access transformer GuideMe ships and {@code getAllRecipesFor} copies the whole list per call.
      */
-    private static Map<RecipeType<?>, RecipeHolder<?>> representatives(RecipeManager recipeManager, String modId) {
+    private static Map<RecipeType<?>, RecipeHolder<?>> representatives(
+            RecipeManager recipeManager, String modId, Predicate<ResourceLocation> ownType) {
         Map<RecipeType<?>, List<RecipeHolder<?>>> candidates = new HashMap<>();
         for (RecipeHolder<?> holder : recipeManager.getRecipes()) {
             RecipeType<?> type = holder.value().getType();
             ResourceLocation typeId = UnregisteredRecipeTypes.idOf(type);
-            if (typeId == null || !typeId.getNamespace().equals(modId)) {
+            if (typeId == null || !ownType.test(typeId)) {
                 continue;
             }
             candidates.computeIfAbsent(type, ignored -> new ArrayList<>()).add(holder);
@@ -185,10 +230,16 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
         }
     }
 
-    private static MdxJsxFlowElement recipeElement(ResourceLocation recipeId) {
+    private static MdxJsxFlowElement recipeElement(ResourceLocation recipeId, MdxJsxElementFields examples) {
         MdxJsxFlowElement element = new MdxJsxFlowElement();
         element.setName(RECIPE_TAG);
         element.setAttribute("id", recipeId.toString());
+        for (String passed : List.of("scale", "viewer")) {
+            String value = examples.getAttributeString(passed, "");
+            if (!value.isBlank()) {
+                element.setAttribute(passed, value);
+            }
+        }
         return element;
     }
 

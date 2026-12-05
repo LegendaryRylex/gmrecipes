@@ -32,9 +32,7 @@ public final class GmRecipesClient {
     }
 
     /**
-     * Must run during mod construction: GuideMe's reload listener reads the static guide registry on
-     * the first resource reload, which a {@code FMLClientSetupEvent} handler would already be inside.
-     * {@code build()} throws on a duplicate id, so it may only ever be called once.
+     * Must run once, during mod construction, since GuideMe reads the static guide registry on the first resource reload.
      */
     private static void registerExamplesGuide() {
         Guide.builder(GmRecipes.id("examples"))

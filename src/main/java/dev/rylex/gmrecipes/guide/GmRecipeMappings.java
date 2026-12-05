@@ -1,18 +1,37 @@
 package dev.rylex.gmrecipes.guide;
 
 import dev.rylex.gmrecipes.GmRecipes;
+import dev.rylex.gmrecipes.compat.jei.JeiRecipeView;
 import dev.rylex.gmrecipes.config.GmRecipesConfig;
 import dev.rylex.gmrecipes.guide.SupportedMods.SupportedMod;
 import guideme.compiler.tags.RecipeTypeMappingSupplier;
+import guideme.document.block.LytBlock;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Function;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.fml.ModList;
 
 public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
+
+    private static volatile boolean collected;
+
+    public static void ensureCollected() {
+        if (collected) {
+            return;
+        }
+        new GmRecipeMappings().collect(new RecipeTypeMappings() {
+            @Override
+            public <T extends Recipe<C>, C extends RecipeInput> void add(
+                    RecipeType<T> type, Function<RecipeHolder<T>, LytBlock> factory) {}
+        });
+    }
 
     /**
      * GuideMe scans mappings in registration order and takes the first match, so tiers are added
@@ -22,6 +41,14 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
     @Override
     public void collect(RecipeTypeMappings mappings) {
         MappingRegistrar registrar = new MappingRegistrar(mappings);
+        if (ModList.get().isLoaded("jei")) {
+            try {
+                JeiRecipeView.collect(mappings);
+                registrar.preferFirst(JeiRecipeView::render);
+            } catch (RuntimeException | LinkageError e) {
+                GmRecipes.LOGGER.error("JEI drawing registration failed", e);
+            }
+        }
         for (SupportedMod mod : SupportedMods.ALL) {
             if (ModList.get().isLoaded(mod.modId())) {
                 guarded(registrar, mod.modId(), () -> mod.guideRecipes().accept(registrar));
@@ -30,6 +57,7 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
         guarded(registrar, "minecraft", () -> vanillaTypes(registrar));
         guarded(registrar, "simple renderers", () -> SimpleModRecipeMappings.collectAll(registrar));
         guarded(registrar, "generic fallback", () -> genericFallback(registrar));
+        collected = true;
         GmRecipes.LOGGER.info(
                 "registered {} recipe type mapping(s), skipped {}", registrar.registered(), registrar.skipped());
     }

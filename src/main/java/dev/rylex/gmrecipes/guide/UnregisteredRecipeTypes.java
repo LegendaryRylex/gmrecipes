@@ -29,7 +29,10 @@ public final class UnregisteredRecipeTypes {
     }
 
     @Nullable
-    public static ResourceLocation idOf(RecipeType<?> type) {
+    public static ResourceLocation idOf(@Nullable RecipeType<?> type) {
+        if (type == null) {
+            return null;
+        }
         ResourceLocation registered = BuiltInRegistries.RECIPE_TYPE.getKey(type);
         return registered != null ? registered : IDS.get(type);
     }

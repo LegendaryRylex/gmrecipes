@@ -30,7 +30,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="guideme"
 type="required"
-versionRange="[21.1.0,)"
+versionRange="[21.1.22,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -41,3 +41,9 @@ versionRange="${create_version_range}"
 ordering="AFTER"
 side="BOTH"
 
+[[dependencies.${mod_id}]]
+modId="jei"
+type="optional"
+versionRange="${jei_version_range}"
+ordering="NONE"
+side="CLIENT"

@@ -68,7 +68,7 @@ neoForge {
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
-            jvmArgument '-Xmx4G'
+            jvmArgument '-Xmx8G'
         }
     }
 
@@ -108,7 +108,11 @@ dependencies {
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
     localRuntime "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
 
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    if (!providers.gradleProperty("no_jei").isPresent()) {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
 
     compileOnly("curse.maven:mekanism-268560:${mekanism_file}") { transitive = false }
     compileOnly("curse.maven:immersive-engineering-231951:${immersiveengineering_file}") { transitive = false }
@@ -172,6 +176,24 @@ dependencies {
     compileOnly("curse.maven:pagans-blessing-952071:${paganbless_file}") { transitive = false }
     compileOnly("curse.maven:mcjtylib-233105:${mcjtylib_file}") { transitive = false }
     compileOnly("curse.maven:valhelsia-core-416935:${valhelsia_core_file}") { transitive = false }
+    compileOnly("curse.maven:nuclearcraft-neoteric-840010:${nuclearcraft_file}") { transitive = false }
+    compileOnly("curse.maven:nuclear-radiation-1148833:${nuclear_radiation_file}") { transitive = false }
+    compileOnly("curse.maven:hephaestus-forge-1542467:${hephaestus_file}") { transitive = false }
+    compileOnly("curse.maven:mekanism-more-machine-1275257:${mekmm_file}") { transitive = false }
+    compileOnly("curse.maven:replication-638351:${replication_file}") { transitive = false }
+    compileOnly("curse.maven:framedblocks-441647:${framedblocks_file}") { transitive = false }
+    compileOnly("curse.maven:horse-powered-1408330:${horsepowered_file}") { transitive = false }
+    compileOnly("curse.maven:fossils-and-archaeology-legacy-409838:${fossilslegacy_file}") { transitive = false }
+    compileOnly("curse.maven:opolis-strainers-882351:${strainers_file}") { transitive = false }
+    compileOnly("curse.maven:excessive-utilities-1482270:${excessive_utilities_file}") { transitive = false }
+    compileOnly("curse.maven:create-industry-693815:${tfmg_file}") { transitive = false }
+    compileOnly("curse.maven:ftb-unearthed-1369858:${ftbunearthed_file}") { transitive = false }
+    compileOnly("curse.maven:irregular-implements-1340717:${irregular_implements_file}") { transitive = false }
+    compileOnly("curse.maven:chipped-456956:${chipped_file}") { transitive = false }
+    compileOnly("curse.maven:cooking-for-blockheads-231484:${cookingforblockheads_file}") { transitive = false }
+    compileOnly("curse.maven:resourceful-lib-570073:${resourcefullib_file}") { transitive = false }
+    compileOnly("curse.maven:aaron-1384284:${aaron_file}") { transitive = false }
+    compileOnly("curse.maven:bbl-core-1135181:${bblcore_file}") { transitive = false }
 
     testImplementation platform('org.junit:junit-bom:5.14.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -207,7 +229,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version            : mod_version,
             mod_authors            : mod_authors,
             mod_description        : mod_description,
-            create_version_range   : create_version_range
+            create_version_range   : create_version_range,
+            jei_version_range      : jei_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties
