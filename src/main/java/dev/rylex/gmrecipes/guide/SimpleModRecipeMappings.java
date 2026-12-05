@@ -214,7 +214,7 @@ public final class SimpleModRecipeMappings {
     @Nullable
     private static String modIcon(String namespace) {
         for (SupportedMod mod : SupportedMods.ALL) {
-            if (mod.modId().equals(namespace)) {
+            if (mod.modId().equals(namespace) && mod.loaded()) {
                 return mod.iconId();
             }
         }

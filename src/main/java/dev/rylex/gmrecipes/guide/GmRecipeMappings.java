@@ -50,7 +50,7 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
             }
         }
         for (SupportedMod mod : SupportedMods.ALL) {
-            if (ModList.get().isLoaded(mod.modId())) {
+            if (mod.loaded()) {
                 guarded(registrar, mod.modId(), () -> mod.guideRecipes().accept(registrar));
             }
         }

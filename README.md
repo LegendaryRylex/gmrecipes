@@ -6,72 +6,49 @@ GuideMe builds wiki-style guide books inside the game, and a guide page can plac
 
 Install it alongside GuideMe and the recipes start drawing. On 26.1.2 it is also needed server-side, since the server only sends recipes to a client that asks for them.
 
+## JEI
+
+JEI is optional. With it installed, any recipe JEI can show is drawn on the guide page with JEI's own layout and tooltips, at three quarters of JEI's size. That covers mods missing from the list below too, but they might have elements that go outside the render. Without JEI, the mods below are drawn with this mod's own compact boxes.
+
+Both can be changed in the client config: `jei_drawings` turns JEI drawings off, and `jei_scale` sets their size.
+
 ## Supported Mods
 
-| Mod                            | 1.21.1 | 26.1.2 |
-| ------------------------------ | :----: | :----: |
-| Actually Additions             |   ✅   |   ❌   |
-| Advanced AE                    |   ✅   |   ✅   |
-| Apotheosis                     |   ✅   |   ✅   |
-| Apothic Enchanting             |   ✅   |   ✅   |
-| Ars Nouveau                    |   ✅   |   ❌   |
-| Astral Sorcery                 |   ✅   |   ❌   |
-| Chipped                        |   ✅   |   ❌   |
-| Cognition                      |   ✅   |   ❌   |
-| Cooking for Blockheads         |   ✅   |   ❌   |
-| Create                         |   ✅   |   ❌   |
-| Create Big Cannons             |   ✅   |   ❌   |
-| Create Crafts & Additions      |   ✅   |   ❌   |
-| Create: The Factory Must Grow  |   ✅   |   ❌   |
-| Draconic Evolution             |   ✅   |   ❌   |
-| Ender IO                       |   ✅   |   ✅   |
-| Eternal Starlight              |   ✅   |   ❌   |
-| Excessive Utilities            |   ✅   |   ❌   |
-| Extended Industrialization     |   ✅   |   ❌   |
-| ExtendedAE                     |   ✅   |   ✅   |
-| Farmer's Delight               |   ✅   |   ❌   |
-| Forbidden Arcanus              |   ✅   |   ❌   |
-| Fossils and Archaeology Legacy |   ✅   |   ❌   |
-| FramedBlocks                   |   ✅   |   ❌   |
-| FTB Unearthed                  |   ✅   |   ❌   |
-| Genetics: Resequenced          |   ✅   |   ❌   |
-| Hephaestus Forge               |   ✅   |   ❌   |
-| Hexerei                        |   ✅   |   ❌   |
-| Horse Powered                  |   ✅   |   ❌   |
-| Immersive Engineering          |   ✅   |   ❌   |
-| Industrial Foregoing           |   ✅   |   ❌   |
-| Integrated Dynamics            |   ✅   |   ✅   |
-| Iron's Spells 'n Spellbooks    |   ✅   |   ❌   |
-| Irregular Implements           |   ✅   |   ❌   |
-| Just Dire Things               |   ✅   |   ✅   |
-| Malum                          |   ✅   |   ❌   |
-| Mekanism                       |   ✅   |   ❌   |
-| Mekanism: MoreMachine          |   ✅   |   ❌   |
-| Mob Grinding Utils             |   ✅   |   ❌   |
-| Modern Industrialization       |   ✅   |   ❌   |
-| More Red                       |   ✅   |   ✅   |
-| Mystical Agriculture           |   ✅   |   ✅   |
-| Mystical Automation            |   ✅   |   ✅   |
-| NauTec                         |   ✅   |   ❌   |
-| Neo Vitae                      |   ✅   |   ✅   |
-| Nuclear Radiation              |   ✅   |   ❌   |
-| NuclearCraft: Neoteric         |   ✅   |   ❌   |
-| Occultism                      |   ✅   |   ✅   |
-| Oritech                        |   ✅   |   ✅   |
-| Pagan's Blessing               |   ✅   |   ❌   |
-| PneumaticCraft: Repressurized  |   ✅   |   ❌   |
-| Powah                          |   ✅   |   ✅   |
-| Productive Bees                |   ✅   |   ✅   |
-| Productive Trees               |   ✅   |   ❌   |
-| Pylons                         |   ✅   |   ✅   |
-| Reliquary Reincarnations       |   ✅   |   ✅   |
-| Replication                    |   ✅   |   ❌   |
-| RFTools Utility                |   ✅   |   ❌   |
-| Roots Classic                  |   ✅   |   ✅   |
-| Strainers                      |   ✅   |   ❌   |
-| Super Factory Manager          |   ✅   |   ✅   |
-| Tree Tap                       |   ✅   |   ❌   |
-| XyCraft Machines               |   ✅   |   ✅   |
+| Mod                            | 1.21.1 | 26.1.2 | Mod                            | 1.21.1 | 26.1.2 | 
+| ------------------------------ | ------ | ------ | ------------------------------ | ------ | ------ |
+| Actually Additions             | ✅      | ❌      | Advanced AE                    | ✅      | ✅      |
+| Apotheosis                     | ✅      | ✅      | Apothic Enchanting             | ✅      | ✅      |
+| Ars Nouveau                    | ✅      | ❌      | Astral Sorcery                 | ✅      | ❌      |
+| Chipped                        | ✅      | ❌      | Cognition                      | ✅      | ❌      |
+| Cooking for Blockheads         | ✅      | ✅      | Create                         | ✅      | ❌      |
+| Create Big Cannons             | ✅      | ❌      | Create Crafts &amp; Additions  | ✅      | ❌      |
+| Create: The Factory Must Grow  | ✅      | ❌      | Draconic Evolution             | ✅      | ❌      |
+| Ender IO                       | ✅      | ✅      | Eternal Starlight              | ✅      | ❌      |
+| Excessive Utilities            | ✅      | ❌      | Extended Industrialization     | ✅      | ❌      |
+| ExtendedAE                     | ✅      | ✅      | Farmer's Delight               | ✅      | ❌      |
+| Forbidden Arcanus              | ✅      | ❌      | Fossils and Archaeology Legacy | ✅      | ❌      |
+| FramedBlocks                   | ✅      | ✅      | FTB Unearthed                  | ✅      | ❌      |
+| Genetics: Resequenced          | ✅      | ❌      | Hephaestus Forge               | ✅      | ✅      |
+| Hexerei                        | ✅      | ❌      | Horse Powered                  | ✅      | ✅      |
+| Immersive Engineering          | ✅      | ❌      | Industrial Foregoing           | ✅      | ❌      |
+| Integrated Dynamics            | ✅      | ✅      | Iron's Spells 'n Spellbooks    | ✅      | ❌      |
+| Irregular Implements           | ✅      | ❌      | Just Dire Things               | ✅      | ✅      |
+| Malum                          | ✅      | ❌      | Mekanism                       | ✅      | ❌      |
+| Mekanism: MoreMachine          | ✅      | ❌      | Mob Grinding Utils             | ✅      | ❌      |
+| Modern Industrialization       | ✅      | ❌      | More Red                       | ✅      | ✅      |
+| Mystical Agriculture           | ✅      | ✅      | Mystical Automation            | ✅      | ✅      |
+| NauTec                         | ✅      | ❌      | Neo Vitae                      | ✅      | ✅      |
+| Nuclear Radiation              | ✅      | ✅      | NuclearCraft: Neoteric         | ✅      | ✅      |
+| Occultism                      | ✅      | ✅      | Oritech                        | ✅      | ✅      |
+| Pagan's Blessing               | ✅      | ❌      | PneumaticCraft: Repressurized  | ✅      | ❌      |
+| Powah                          | ✅      | ✅      | Productive Bees                | ✅      | ✅      |
+| Productive Trees               | ✅      | ❌      | Pylons                         | ✅      | ✅      |
+| Reliquary Reincarnations       | ✅      | ✅      | Replication                    | ✅      | ✅      |
+| RFTools Utility                | ✅      | ❌      | Roots Classic                  | ✅      | ✅      |
+| Strainers                      | ✅      | ✅      | Super Factory Manager          | ✅      | ✅      |
+| Tree Tap                       | ✅      | ❌      | XyCraft Machines               | ✅      | ✅      |
+
+NauTec in this list is the original NauTec. Nautec 2 draws its own recipes in GuideMe, so it needs nothing from this mod.
 
 Recipe types are looked up by name while the game loads, so a mod that is not installed is simply skipped. This mod never requires any of the mods it supports.
 

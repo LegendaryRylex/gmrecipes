@@ -10,7 +10,6 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -25,7 +24,9 @@ public final class GmRecipesGuidePacks {
             return;
         }
         for (SupportedMod mod : SupportedMods.ALL) {
-            hidePageWithout(event, mod.modId());
+            if (!mod.loaded()) {
+                hidePage(event, mod.modId());
+            }
         }
     }
 
@@ -33,10 +34,7 @@ public final class GmRecipesGuidePacks {
      * GuideMe has no conditional frontmatter or page filter API, so a filter-only pack hides the
      * page instead.
      */
-    private static void hidePageWithout(AddPackFindersEvent event, String modId) {
-        if (ModList.get().isLoaded(modId)) {
-            return;
-        }
+    private static void hidePage(AddPackFindersEvent event, String modId) {
         event.addPackFinders(
                 ResourceLocation.fromNamespaceAndPath(GmRecipes.MOD_ID, "guide_filters/no_" + modId),
                 PackType.CLIENT_RESOURCES,

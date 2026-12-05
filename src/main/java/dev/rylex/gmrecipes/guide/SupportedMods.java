@@ -64,6 +64,9 @@ import dev.rylex.gmrecipes.compat.treetap.TreeTapGuideRecipes;
 import dev.rylex.gmrecipes.compat.xycraft_machines.XyCraftMachinesGuideRecipes;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import net.neoforged.fml.ModList;
+import org.apache.maven.artifact.versioning.ArtifactVersion;
 
 public final class SupportedMods {
 
@@ -210,7 +213,11 @@ public final class SupportedMods {
                     "mysticalautomation",
                     "mysticalautomation:farmer",
                     registrar -> MysticalAutomationGuideRecipes.collect(registrar)),
-            new SupportedMod("nautec", "nautec:mixer", registrar -> NauTecGuideRecipes.collect(registrar)),
+            new SupportedMod(
+                    "nautec",
+                    "nautec:mixer",
+                    registrar -> NauTecGuideRecipes.collect(registrar),
+                    version -> version.getMajorVersion() < 2),
             new SupportedMod("neovitae", "neovitae:ara_vitae", registrar -> NeoVitaeGuideRecipes.collect(registrar)),
             new SupportedMod(
                     "nuclear_radiation",
@@ -265,5 +272,18 @@ public final class SupportedMods {
 
     private SupportedMods() {}
 
-    public record SupportedMod(String modId, String iconId, Consumer<MappingRegistrar> guideRecipes) {}
+    public record SupportedMod(
+            String modId, String iconId, Consumer<MappingRegistrar> guideRecipes, Predicate<ArtifactVersion> versions) {
+
+        public SupportedMod(String modId, String iconId, Consumer<MappingRegistrar> guideRecipes) {
+            this(modId, iconId, guideRecipes, version -> true);
+        }
+
+        public boolean loaded() {
+            return ModList.get()
+                    .getModContainerById(modId)
+                    .map(container -> versions.test(container.getModInfo().getVersion()))
+                    .orElse(false);
+        }
+    }
 }
