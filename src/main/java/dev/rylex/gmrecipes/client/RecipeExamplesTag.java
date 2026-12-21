@@ -69,14 +69,8 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
 
         GmRecipeMappings.ensureCollected();
         Set<Identifier> listed = listedTypes(el.getAttributeString("types", ""));
-        Predicate<Identifier> ownType =
-                listed.isEmpty() ? id -> id.getNamespace().equals(namespace) : listed::contains;
-        List<Identifier> typeIds = Stream.concat(
-                        BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(ownType),
-                        UnregisteredRecipeTypes.idsIn(namespace).stream())
-                .distinct()
-                .sorted()
-                .toList();
+        Predicate<Identifier> ownType = ownType(namespace, listed);
+        List<Identifier> typeIds = shownTypes(namespace, listed);
         if (typeIds.isEmpty()) {
             GmRecipes.LOGGER.debug("examples {}: no recipe types", modId);
             note(parent, "No recipe types are registered by '" + modId + "'.");
@@ -137,7 +131,20 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
         }
     }
 
-    private static Set<Identifier> listedTypes(String attribute) {
+    private static Predicate<Identifier> ownType(String namespace, Set<Identifier> listed) {
+        return listed.isEmpty() ? id -> id.getNamespace().equals(namespace) : listed::contains;
+    }
+
+    public static List<Identifier> shownTypes(String namespace, Set<Identifier> listed) {
+        return Stream.concat(
+                        BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(ownType(namespace, listed)),
+                        UnregisteredRecipeTypes.idsIn(namespace).stream())
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public static Set<Identifier> listedTypes(String attribute) {
         Set<Identifier> types = new LinkedHashSet<>();
         for (String part : attribute.trim().split("[\\s,]+")) {
             Identifier id = part.isEmpty() ? null : Identifier.tryParse(part);

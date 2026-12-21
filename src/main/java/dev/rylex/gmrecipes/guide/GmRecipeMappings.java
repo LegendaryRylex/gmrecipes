@@ -6,6 +6,8 @@ import dev.rylex.gmrecipes.config.GmRecipesConfig;
 import dev.rylex.gmrecipes.guide.SupportedMods.SupportedMod;
 import guideme.compiler.tags.RecipeTypeMappingSupplier;
 import guideme.document.block.LytBlock;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -20,7 +22,11 @@ import net.neoforged.fml.ModList;
 
 public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
 
+    private static final String FALLBACK_STAGE = "generic fallback";
+
     private static volatile boolean collected;
+
+    private static volatile Map<String, Set<Identifier>> coverageByStage = Map.of();
 
     public static void ensureCollected() {
         if (collected) {
@@ -46,18 +52,19 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
     @Override
     public void collect(RecipeTypeMappings mappings) {
         MappingRegistrar registrar = new MappingRegistrar(mappings);
+        Map<String, Set<Identifier>> stages = new LinkedHashMap<>();
         boolean jei = ModList.get().isLoaded("jei");
         if (jei) {
             registrar.preferFirst(JeiRecipeView::render);
         }
         for (SupportedMod mod : SupportedMods.ALL) {
             if (ModList.get().isLoaded(mod.modId())) {
-                guarded(registrar, mod.modId(), () -> mod.guideRecipes().accept(registrar));
+                guarded(registrar, stages, mod.modId(), () -> mod.guideRecipes().accept(registrar));
             }
         }
-        guarded(registrar, "minecraft", () -> vanillaTypes(registrar));
-        guarded(registrar, "simple renderers", () -> SimpleModRecipeMappings.collectAll(registrar));
-        guarded(registrar, "generic fallback", () -> genericFallback(registrar));
+        guarded(registrar, stages, "minecraft", () -> vanillaTypes(registrar));
+        guarded(registrar, stages, "simple renderers", () -> SimpleModRecipeMappings.collectAll(registrar));
+        guarded(registrar, stages, FALLBACK_STAGE, () -> genericFallback(registrar));
         if (jei) {
             try {
                 JeiRecipeView.collectRemaining(mappings, registrar.coveredTypes());
@@ -65,12 +72,29 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
                 GmRecipes.LOGGER.error("JEI drawing registration failed", e);
             }
         }
+        stages.replaceAll((stage, added) -> Set.copyOf(added));
+        coverageByStage = Map.copyOf(stages);
         collected = true;
         GmRecipes.LOGGER.info(
                 "registered {} recipe type mapping(s), skipped {}", registrar.registered(), registrar.skipped());
     }
 
-    private static void guarded(MappingRegistrar registrar, String stage, Runnable step) {
+    public static Set<Identifier> rendererCoverage() {
+        Set<Identifier> types = new HashSet<>(guideMeHandledTypes());
+        coverageByStage.forEach((stage, added) -> {
+            if (!stage.equals(FALLBACK_STAGE)) {
+                types.addAll(added);
+            }
+        });
+        return Set.copyOf(types);
+    }
+
+    public static Set<Identifier> fallbackCoverage() {
+        return coverageByStage.getOrDefault(FALLBACK_STAGE, Set.of());
+    }
+
+    private static void guarded(
+            MappingRegistrar registrar, Map<String, Set<Identifier>> stages, String stage, Runnable step) {
         Set<Identifier> before = registrar.coveredTypes();
         try {
             step.run();
@@ -79,6 +103,7 @@ public final class GmRecipeMappings implements RecipeTypeMappingSupplier {
         }
         Set<Identifier> added = new TreeSet<>(registrar.coveredTypes());
         added.removeAll(before);
+        stages.computeIfAbsent(stage, ignored -> new TreeSet<>()).addAll(added);
         GmRecipes.LOGGER.debug("recipe types covered by {}: {}", stage, added);
     }
 
