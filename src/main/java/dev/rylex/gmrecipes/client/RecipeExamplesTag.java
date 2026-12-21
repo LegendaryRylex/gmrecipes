@@ -65,14 +65,8 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
 
         GmRecipeMappings.ensureCollected();
         Set<ResourceLocation> listed = listedTypes(el.getAttributeString("types", ""));
-        Predicate<ResourceLocation> ownType =
-                listed.isEmpty() ? id -> id.getNamespace().equals(modId) : listed::contains;
-        List<ResourceLocation> typeIds = Stream.concat(
-                        BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(ownType),
-                        UnregisteredRecipeTypes.idsIn(modId).stream())
-                .distinct()
-                .sorted()
-                .toList();
+        Predicate<ResourceLocation> ownType = ownType(modId, listed);
+        List<ResourceLocation> typeIds = shownTypes(modId, listed);
         if (typeIds.isEmpty()) {
             GmRecipes.LOGGER.debug("examples {}: no recipe types", modId);
             note(parent, "No recipe types are registered by '" + modId + "'.");
@@ -136,7 +130,20 @@ public final class RecipeExamplesTag extends BlockTagCompiler {
         }
     }
 
-    private static Set<ResourceLocation> listedTypes(String attribute) {
+    private static Predicate<ResourceLocation> ownType(String modId, Set<ResourceLocation> listed) {
+        return listed.isEmpty() ? id -> id.getNamespace().equals(modId) : listed::contains;
+    }
+
+    public static List<ResourceLocation> shownTypes(String modId, Set<ResourceLocation> listed) {
+        return Stream.concat(
+                        BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(ownType(modId, listed)),
+                        UnregisteredRecipeTypes.idsIn(modId).stream())
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public static Set<ResourceLocation> listedTypes(String attribute) {
         Set<ResourceLocation> types = new LinkedHashSet<>();
         for (String part : attribute.trim().split("[\\s,]+")) {
             ResourceLocation id = part.isEmpty() ? null : ResourceLocation.tryParse(part);

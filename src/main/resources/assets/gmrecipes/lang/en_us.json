@@ -778,5 +778,22 @@
   "gmrecipes.excessive_utilities.on": "On",
   "gmrecipes.excessive_utilities.adjacent": "Next to",
   "gmrecipes.excessive_utilities.behind": "Behind",
-  "gmrecipes.replication.matter": "%s: %s"
+  "gmrecipes.replication.matter": "%s: %s",
+  "gmrecipes.check.started": "Checking the recipes on %s pages in %s guides...",
+  "gmrecipes.check.busy": "A recipe check is already running",
+  "gmrecipes.check.no_world": "Join a world first, the recipe check needs its recipes",
+  "gmrecipes.check.no_guide": "There is no guide %s",
+  "gmrecipes.check.no_page": "That page does not exist",
+  "gmrecipes.check.clean": "No recipe problems on %s pages across %s guides",
+  "gmrecipes.check.found": "%s recipe problems on %s of %s pages across %s guides. Click a page to open it:",
+  "gmrecipes.check.summary": "Missing recipes: %s. Items with no recipe: %s. Missing compat: %s (no renderer at all: %s, generic fallback only: %s). Pages that failed to read: %s.",
+  "gmrecipes.check.report": "Full report: %s",
+  "gmrecipes.check.where": "Guide %s, line %s",
+  "gmrecipes.check.kind.missing_recipe": "Missing recipe %s",
+  "gmrecipes.check.kind.no_recipe_for_item": "No recipe for item %s",
+  "gmrecipes.check.kind.no_renderer": "No renderer at all for %s (type %2$s)",
+  "gmrecipes.check.kind.generic_fallback_only": "Generic fallback only for %s (type %2$s)",
+  "gmrecipes.check.kind.page_failed": "The page could not be read",
+  "gmrecipes.check.case.no_renderer": "no renderer at all",
+  "gmrecipes.check.case.generic_fallback_only": "generic fallback only"
 }
